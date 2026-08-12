@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Real Bombay Fastfood - Smart Online Menu">
+
+    <meta [name="theme-color" content="#0b0b0b">
+
+    <title>RB SmartOrder | Real Bombay Fastfood</title>
+
+    <link rel="stylesheet" href="/frontend/css/style.css">
+</head>
+
+
+<body>
+
+    <!-- =====================================================
+         RESTAURANT HEADER
+    ====================================================== -->
+
+    <header class="menu-header">
+
+        <div class="restaurant-logo">
+
+            <span class="logo-icon">
+                ✦
+            </span>
+
+            <div class="restaurant-info">
+
+                <h1>
+                    REAL BOMBAY FASTFOOD
+                </h1>
+
+                <p>
+                    Since 1978 • Pragatinagar Garden Wada
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             CART BUTTON
+        ================================================== -->
+
+        <button id="cartButton" class="cart-button" type="button">
+
+            <span class="cart-icon">
+                🛒
+            </span>
+
+            <span>
+                Cart
+            </span>
+
+            <b id="cartCount">
+                0
+            </b>
+
+        </button>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN MENU
+    ====================================================== -->
+
+    <main class="menu-page">
+
+
+        <!-- =================================================
+             MENU INTRO
+        ================================================== -->
+
+        <section class="menu-intro">
+
+            <p class="menu-subtitle">
+                🙏 स्वागत छे 🙏
+            </p>
+
+            <h2>
+                Our Menu
+            </h2>
+
+            <p class="menu-description">
+                Fresh Taste • Trusted Since 1978
+            </p>
+
+        </section>
+
+
+
+        <!-- =================================================
+             SEARCH
+        ================================================== -->
+
+        <section class="search-container">
+
+            <input type="search" id="searchInput" placeholder="🔎 Search your favourite food..." autocomplete="off">
+
+        </section>
+
+
+
+        <!-- =================================================
+             CATEGORY BUTTONS
+        ================================================== -->
+
+        <nav id="categoryButtons" class="category-buttons" aria-label="Food Categories">
+        </nav>
+
+
+
+        <!-- =================================================
+             MENU ITEMS
+        ================================================== -->
+
+        <section id="menuContainer" class="menu-container" aria-live="polite">
+
+            <div class="loading">
+
+                <div class="loading-spinner">
+                </div>
+
+                <p>
+                    🍽️ Menu loading...
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         CART PANEL
+    ====================================================== -->
+
+    <aside id="cartPanel" class="cart-panel" aria-label="Shopping Cart">
+
+
+        <!-- =================================================
+             CART HEADER
+        ================================================== -->
+
+        <div class="cart-header">
+
+            <h2>
+                🛒 Your Cart
+            </h2>
+
+            <button id="closeCart" class="close-cart" type="button" aria-label="Close cart">
+                ×
+            </button>
+
+        </div>
+
+
+
+        <!-- =================================================
+             CART ITEMS
+        ================================================== -->
+
+        <div id="cartItems" class="cart-items">
+
+            <div class="empty-cart">
+
+                <div class="empty-cart-icon">
+                    🛒
+                </div>
+
+                <p>
+                    Your cart is empty
+                </p>
+
+                <small>
+                    Add delicious food from the menu
+                </small>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             CART FOOTER
+        ================================================== -->
+
+        <div class="cart-footer">
+
+            <div class="cart-total">
+
+                <span>
+                    Total
+                </span>
+
+                <strong id="cartTotal">
+                    ₹0
+                </strong>
+
+            </div>
+
+
+            <button id="placeOrderButton" class="place-order-button" type="button" onclick="placeOrder()">
+                🍽️ Place Order
+            </button>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- =====================================================
+         TOAST
+    ====================================================== -->
+
+    <div id="toast" class="toast" role="alert" aria-live="assertive">
+    </div>
+
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ====================================================== -->
+
+    <script src="/frontend/js/app.js"></script>
+
+</body>
+
+</html>
