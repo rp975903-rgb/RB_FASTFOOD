@@ -12,7 +12,7 @@ router = APIRouter(
 
 @router.get("/generate")
 def generate_restaurant_qr():
-    url = "http://127.0.0.1:8000/menu"
+    url =  url = "https://rb-fastfood.onrender.com/menu"
 
     file_path = generate_qr_code(
         url=url,

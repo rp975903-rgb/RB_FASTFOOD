@@ -1,13 +1,12 @@
 // ============================================================
-// RB SMARTORDER
+// RB SMART MENU
 // REAL BOMBAY FASTFOOD
-// FRONTEND JAVASCRIPT
+// DIGITAL MENU FRONTEND
 // ============================================================
 
 const API_BASE_URL = window.location.origin;
 
 let menuItems = [];
-let cart = [];
 
 
 // ============================================================
@@ -16,11 +15,11 @@ let cart = [];
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    console.log("🍽️ RB SmartOrder starting...");
+    console.log("🍽️ RB Smart Menu starting...");
 
     setupMenuButton();
+
     setupSearch();
-    setupCart();
 
     const currentPage = window.location.pathname;
 
@@ -30,10 +29,13 @@ document.addEventListener("DOMContentLoaded", function () {
         currentPage === "/menu.html" ||
         currentPage.includes("menu")
     ) {
+
         loadMenu();
+
     }
 
-    console.log("✅ Frontend initialized");
+    console.log("✅ Digital Menu initialized");
+
 });
 
 
@@ -43,15 +45,22 @@ document.addEventListener("DOMContentLoaded", function () {
 
 function setupMenuButton() {
 
-    const menuButton = document.getElementById("openMenu");
+    const menuButton =
+        document.getElementById("openMenu");
 
     if (!menuButton) {
         return;
     }
 
-    menuButton.addEventListener("click", function () {
-        window.location.href = "/menu";
-    });
+    menuButton.addEventListener(
+        "click",
+        function () {
+
+            window.location.href = "/menu";
+
+        }
+    );
+
 }
 
 
@@ -65,32 +74,49 @@ async function loadMenu() {
         document.getElementById("menuContainer");
 
     if (!menuContainer) {
-        console.error("❌ menuContainer not found");
+
+        console.error(
+            "❌ menuContainer not found"
+        );
+
         return;
     }
 
     showLoading();
 
-    console.log("📡 Loading menu from API...");
-    console.log("🌐 API:", API_BASE_URL + "/api/menu/");
+    console.log(
+        "📡 Loading menu from API..."
+    );
+
+    console.log(
+        "🌐 API:",
+        API_BASE_URL + "/api/menu/"
+    );
+
 
     try {
 
-        const response = await fetch(
-            API_BASE_URL + "/api/menu/",
-            {
-                method: "GET",
-                headers: {
-                    "Accept": "application/json"
-                },
-                cache: "no-store"
-            }
-        );
+        const response =
+            await fetch(
+                API_BASE_URL + "/api/menu/",
+                {
+                    method: "GET",
+
+                    headers: {
+                        "Accept":
+                            "application/json"
+                    },
+
+                    cache: "no-store"
+                }
+            );
+
 
         console.log(
             "📡 API status:",
             response.status
         );
+
 
         if (!response.ok) {
 
@@ -98,14 +124,19 @@ async function loadMenu() {
                 "Menu API returned HTTP " +
                 response.status
             );
+
         }
 
-        const data = await response.json();
+
+        const data =
+            await response.json();
+
 
         console.log(
             "📦 API response:",
             data
         );
+
 
         if (
             !data ||
@@ -116,9 +147,12 @@ async function loadMenu() {
             throw new Error(
                 "Invalid menu API response"
             );
+
         }
 
+
         menuItems = data.items;
+
 
         console.log(
             "✅ Menu loaded:",
@@ -126,14 +160,16 @@ async function loadMenu() {
             "items"
         );
 
-        // Create categories
+
         createCategoryButtons();
 
-        // IMPORTANT:
-        // Loading ko actual menu se replace karo
         displayMenu(menuItems);
 
-        console.log("✅ Menu displayed successfully");
+
+        console.log(
+            "✅ Menu displayed successfully"
+        );
+
 
     } catch (error) {
 
@@ -142,10 +178,13 @@ async function loadMenu() {
             error
         );
 
+
         showError(
             "Menu load nahi ho raha. Please server check karo."
         );
+
     }
+
 }
 
 
@@ -162,12 +201,22 @@ function showLoading() {
         return;
     }
 
+
     menuContainer.innerHTML = `
+
         <div class="loading">
-            <div class="loading-spinner"></div>
-            <p>🍽️ Menu loading...</p>
+
+            <div class="loading-spinner">
+            </div>
+
+            <p>
+                🍽️ Menu loading...
+            </p>
+
         </div>
+
     `;
+
 }
 
 
@@ -184,12 +233,18 @@ function showError(message) {
         return;
     }
 
+
     menuContainer.innerHTML = `
+
         <div class="error-message">
 
-            <h3>⚠️ Something went wrong</h3>
+            <h3>
+                ⚠️ Something went wrong
+            </h3>
 
-            <p>${message}</p>
+            <p>
+                ${escapeHTML(message)}
+            </p>
 
             <button
                 type="button"
@@ -199,7 +254,9 @@ function showError(message) {
             </button>
 
         </div>
+
     `;
+
 }
 
 
@@ -210,22 +267,31 @@ function showError(message) {
 function createCategoryButtons() {
 
     const categoryContainer =
-        document.getElementById("categoryButtons");
+        document.getElementById(
+            "categoryButtons"
+        );
+
 
     if (!categoryContainer) {
+
         console.error(
             "❌ categoryButtons not found"
         );
+
         return;
     }
 
+
     const categories = [
         ...new Set(
-            menuItems.map(function (item) {
-                return item.category;
-            })
+            menuItems
+                .map(function (item) {
+                    return item.category;
+                })
+                .filter(Boolean)
         )
     ];
+
 
     categoryContainer.innerHTML = "";
 
@@ -237,6 +303,7 @@ function createCategoryButtons() {
     const allButton =
         document.createElement("button");
 
+
     allButton.type = "button";
 
     allButton.className =
@@ -245,50 +312,78 @@ function createCategoryButtons() {
     allButton.textContent =
         "🍽️ All";
 
+
     allButton.addEventListener(
         "click",
         function () {
 
-            setActiveCategory(allButton);
+            setActiveCategory(
+                allButton
+            );
 
-            displayMenu(menuItems);
+            displayMenu(
+                menuItems
+            );
+
         }
     );
 
-    categoryContainer.appendChild(allButton);
+
+    categoryContainer.appendChild(
+        allButton
+    );
 
 
     // ========================================================
     // CATEGORY BUTTONS
     // ========================================================
 
-    categories.forEach(function (category) {
+    categories.forEach(
+        function (category) {
 
-        const button =
-            document.createElement("button");
+            const button =
+                document.createElement(
+                    "button"
+                );
 
-        button.type = "button";
 
-        button.className =
-            "category-button";
+            button.type = "button";
 
-        button.textContent =
-            getCategoryIcon(category) +
-            " " +
-            category;
+            button.className =
+                "category-button";
 
-        button.addEventListener(
-            "click",
-            function () {
 
-                setActiveCategory(button);
+            button.textContent =
+                getCategoryIcon(
+                    category
+                ) +
+                " " +
+                category;
 
-                filterCategory(category);
-            }
-        );
 
-        categoryContainer.appendChild(button);
-    });
+            button.addEventListener(
+                "click",
+                function () {
+
+                    setActiveCategory(
+                        button
+                    );
+
+                    filterCategory(
+                        category
+                    );
+
+                }
+            );
+
+
+            categoryContainer.appendChild(
+                button
+            );
+
+        }
+    );
+
 }
 
 
@@ -309,9 +404,15 @@ function getCategoryIcon(category) {
         "Paratha": "🫓",
 
         "Others": "🥤"
+
     };
 
-    return icons[category] || "🍽️";
+
+    return (
+        icons[category] ||
+        "🍽️"
+    );
+
 }
 
 
@@ -319,19 +420,31 @@ function getCategoryIcon(category) {
 // ACTIVE CATEGORY
 // ============================================================
 
-function setActiveCategory(activeButton) {
+function setActiveCategory(
+    activeButton
+) {
 
     const buttons =
         document.querySelectorAll(
             ".category-button"
         );
 
-    buttons.forEach(function (button) {
 
-        button.classList.remove("active");
-    });
+    buttons.forEach(
+        function (button) {
 
-    activeButton.classList.add("active");
+            button.classList.remove(
+                "active"
+            );
+
+        }
+    );
+
+
+    activeButton.classList.add(
+        "active"
+    );
+
 }
 
 
@@ -342,12 +455,22 @@ function setActiveCategory(activeButton) {
 function filterCategory(category) {
 
     const filteredItems =
-        menuItems.filter(function (item) {
+        menuItems.filter(
+            function (item) {
 
-            return item.category === category;
-        });
+                return (
+                    item.category ===
+                    category
+                );
 
-    displayMenu(filteredItems);
+            }
+        );
+
+
+    displayMenu(
+        filteredItems
+    );
+
 }
 
 
@@ -358,7 +481,10 @@ function filterCategory(category) {
 function displayMenu(items) {
 
     const menuContainer =
-        document.getElementById("menuContainer");
+        document.getElementById(
+            "menuContainer"
+        );
+
 
     if (!menuContainer) {
 
@@ -374,27 +500,31 @@ function displayMenu(items) {
     // NO ITEMS
     // ========================================================
 
-    if (!Array.isArray(items) || items.length === 0) {
+    if (
+        !Array.isArray(items) ||
+        items.length === 0
+    ) {
 
         menuContainer.innerHTML = `
+
             <div class="no-items">
 
-                <h3>🍽️ No items found</h3>
+                <h3>
+                    🍽️ No items found
+                </h3>
 
                 <p>
                     Try another category or search.
                 </p>
 
             </div>
+
         `;
 
         return;
+
     }
 
-
-    // ========================================================
-    // CLEAR LOADING
-    // ========================================================
 
     menuContainer.innerHTML = "";
 
@@ -405,15 +535,23 @@ function displayMenu(items) {
 
     const grouped = {};
 
-    items.forEach(function (item) {
 
-        if (!grouped[item.category]) {
+    items.forEach(
+        function (item) {
 
-            grouped[item.category] = [];
+            if (!grouped[item.category]) {
+
+                grouped[item.category] = [];
+
+            }
+
+
+            grouped[item.category].push(
+                item
+            );
+
         }
-
-        grouped[item.category].push(item);
-    });
+    );
 
 
     // ========================================================
@@ -424,7 +562,10 @@ function displayMenu(items) {
         function (category) {
 
             const categorySection =
-                document.createElement("section");
+                document.createElement(
+                    "section"
+                );
+
 
             categorySection.className =
                 "menu-category";
@@ -433,34 +574,49 @@ function displayMenu(items) {
             // CATEGORY TITLE
 
             const title =
-                document.createElement("div");
+                document.createElement(
+                    "div"
+                );
+
 
             title.className =
                 "category-title";
 
 
             const icon =
-                document.createElement("span");
+                document.createElement(
+                    "span"
+                );
+
 
             icon.textContent =
-                getCategoryIcon(category);
+                getCategoryIcon(
+                    category
+                );
 
 
             const heading =
-                document.createElement("h2");
+                document.createElement(
+                    "h2"
+                );
+
 
             heading.textContent =
                 category;
 
 
             title.appendChild(icon);
+
             title.appendChild(heading);
 
 
             // MENU GRID
 
             const grid =
-                document.createElement("div");
+                document.createElement(
+                    "div"
+                );
+
 
             grid.className =
                 "menu-grid";
@@ -470,22 +626,36 @@ function displayMenu(items) {
                 function (item) {
 
                     const card =
-                        createMenuCard(item);
+                        createMenuCard(
+                            item
+                        );
 
-                    grid.appendChild(card);
+
+                    grid.appendChild(
+                        card
+                    );
+
                 }
             );
 
 
-            categorySection.appendChild(title);
+            categorySection.appendChild(
+                title
+            );
 
-            categorySection.appendChild(grid);
+
+            categorySection.appendChild(
+                grid
+            );
+
 
             menuContainer.appendChild(
                 categorySection
             );
+
         }
     );
+
 }
 
 
@@ -496,7 +666,10 @@ function displayMenu(items) {
 function createMenuCard(item) {
 
     const card =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
+
 
     card.className =
         "menu-card";
@@ -522,21 +695,21 @@ function createMenuCard(item) {
     if (item.butter_only !== true) {
 
         priceHTML += `
-            <label class="price-option regular-price">
 
-                <input
-                    type="radio"
-                    name="price_${item.id}"
-                    value="${item.price}"
-                    checked
-                >
+            <div class="price-option regular-price">
 
                 <span>
-                    Regular ₹${item.price}
+                    Regular
                 </span>
 
-            </label>
+                <strong>
+                    ₹${Number(item.price)}
+                </strong>
+
+            </div>
+
         `;
+
     }
 
 
@@ -547,20 +720,21 @@ function createMenuCard(item) {
     if (hasButter) {
 
         priceHTML += `
-            <label class="price-option butter-price">
 
-                <input
-                    type="radio"
-                    name="price_${item.id}"
-                    value="${item.butter_price}"
-                >
+            <div class="price-option butter-price">
 
                 <span>
-                    🧈 Butter ₹${item.butter_price}
+                    🧈 Butter
                 </span>
 
-            </label>
+                <strong>
+                    ₹${Number(item.butter_price)}
+                </strong>
+
+            </div>
+
         `;
+
     }
 
 
@@ -571,14 +745,21 @@ function createMenuCard(item) {
     if (item.butter_only === true) {
 
         priceHTML = `
+
             <div class="price-option butter-price">
 
                 <span>
-                    🧈 Butter Special ₹${item.price}
+                    🧈 Butter Special
                 </span>
 
+                <strong>
+                    ₹${Number(item.price)}
+                </strong>
+
             </div>
+
         `;
+
     }
 
 
@@ -592,56 +773,28 @@ function createMenuCard(item) {
     if (item.available === true) {
 
         availabilityHTML = `
+
             <span class="available">
                 ✓ Available
             </span>
+
         `;
 
     } else {
 
         availabilityHTML = `
+
             <span class="unavailable">
                 ✕ Not Available
             </span>
+
         `;
+
     }
 
 
     // ========================================================
-    // ADD BUTTON
-    // ========================================================
-
-    let buttonHTML = "";
-
-
-    if (item.available === true) {
-
-        buttonHTML = `
-            <button
-                type="button"
-                class="add-button"
-                onclick="addSelectedItemToCart(${item.id})"
-            >
-                + Add
-            </button>
-        `;
-
-    } else {
-
-        buttonHTML = `
-            <button
-                type="button"
-                class="add-button disabled"
-                disabled
-            >
-                Unavailable
-            </button>
-        `;
-    }
-
-
-    // ========================================================
-    // CARD HTML
+    // CARD
     // ========================================================
 
     card.innerHTML = `
@@ -657,21 +810,20 @@ function createMenuCard(item) {
             </h3>
 
             <div class="price-container">
+
                 ${priceHTML}
+
             </div>
 
             ${availabilityHTML}
 
         </div>
 
-        <div class="menu-card-action">
-            ${buttonHTML}
-        </div>
-
     `;
 
 
     return card;
+
 }
 
 
@@ -682,447 +834,17 @@ function createMenuCard(item) {
 function escapeHTML(value) {
 
     const div =
-        document.createElement("div");
+        document.createElement(
+            "div"
+        );
+
 
     div.textContent =
-        value;
+        value ?? "";
+
 
     return div.innerHTML;
-}
 
-
-// ============================================================
-// ADD SELECTED ITEM TO CART
-// ============================================================
-
-function addSelectedItemToCart(itemId) {
-
-    const item =
-        menuItems.find(function (menuItem) {
-
-            return menuItem.id === itemId;
-        });
-
-
-    if (!item) {
-
-        console.error(
-            "❌ Item not found:",
-            itemId
-        );
-
-        return;
-    }
-
-
-    // ========================================================
-    // SELECTED PRICE
-    // ========================================================
-
-    const selectedOption =
-        document.querySelector(
-            `input[name="price_${itemId}"]:checked`
-        );
-
-
-    let selectedPrice =
-        Number(item.price);
-
-
-    let selectedType =
-        "Regular";
-
-
-    // ========================================================
-    // BUTTER SELECTED
-    // ========================================================
-
-    if (
-        selectedOption &&
-        item.butter_available === true &&
-        Number(selectedOption.value) ===
-            Number(item.butter_price)
-    ) {
-
-        selectedPrice =
-            Number(item.butter_price);
-
-        selectedType =
-            "Butter";
-    }
-
-
-    // ========================================================
-    // BUTTER ONLY
-    // ========================================================
-
-    if (item.butter_only === true) {
-
-        selectedPrice =
-            Number(item.price);
-
-        selectedType =
-            "Butter Special";
-    }
-
-
-    // ========================================================
-    // EXISTING CART ITEM
-    // ========================================================
-
-    const existingItem =
-        cart.find(function (cartItem) {
-
-            return (
-                cartItem.item_id === itemId &&
-                cartItem.type === selectedType
-            );
-        });
-
-
-    if (existingItem) {
-
-        existingItem.quantity += 1;
-
-    } else {
-
-        cart.push({
-
-            item_id: item.id,
-
-            name: item.name,
-
-            type: selectedType,
-
-            price: selectedPrice,
-
-            quantity: 1,
-
-            subtotal: selectedPrice
-        });
-    }
-
-
-    updateCart();
-
-
-    showToast(
-        item.name +
-        " (" +
-        selectedType +
-        ") added to cart 🛒"
-    );
-}
-
-
-// ============================================================
-// ADD TO CART
-// ============================================================
-
-function addToCart(itemId) {
-
-    const item =
-        menuItems.find(function (menuItem) {
-
-            return menuItem.id === itemId;
-        });
-
-
-    if (!item) {
-        return;
-    }
-
-
-    const existingItem =
-        cart.find(function (cartItem) {
-
-            return cartItem.item_id === itemId;
-        });
-
-
-    if (existingItem) {
-
-        existingItem.quantity += 1;
-
-    } else {
-
-        cart.push({
-
-            item_id: item.id,
-
-            name: item.name,
-
-            type: "Regular",
-
-            price: Number(item.price),
-
-            quantity: 1,
-
-            subtotal: Number(item.price)
-        });
-    }
-
-
-    updateCart();
-
-
-    showToast(
-        item.name +
-        " added to cart 🛒"
-    );
-}
-
-
-// ============================================================
-// REMOVE FROM CART
-// ============================================================
-
-function removeFromCart(itemId, type) {
-
-    const item =
-        cart.find(function (cartItem) {
-
-            if (type) {
-
-                return (
-                    cartItem.item_id === itemId &&
-                    cartItem.type === type
-                );
-            }
-
-            return cartItem.item_id === itemId;
-        });
-
-
-    if (!item) {
-        return;
-    }
-
-
-    item.quantity -= 1;
-
-
-    if (item.quantity <= 0) {
-
-        cart =
-            cart.filter(function (cartItem) {
-
-                if (type) {
-
-                    return !(
-                        cartItem.item_id === itemId &&
-                        cartItem.type === type
-                    );
-                }
-
-                return cartItem.item_id !== itemId;
-            });
-    }
-
-
-    updateCart();
-}
-
-
-// ============================================================
-// UPDATE CART
-// ============================================================
-
-function updateCart() {
-
-    cart.forEach(function (item) {
-
-        item.subtotal =
-            Number(item.price) *
-            Number(item.quantity);
-    });
-
-
-    const cartCount =
-        cart.reduce(
-            function (total, item) {
-
-                return (
-                    total +
-                    Number(item.quantity)
-                );
-
-            },
-            0
-        );
-
-
-    const cartTotal =
-        cart.reduce(
-            function (total, item) {
-
-                return (
-                    total +
-                    Number(item.subtotal)
-                );
-
-            },
-            0
-        );
-
-
-    const countElement =
-        document.getElementById("cartCount");
-
-
-    if (countElement) {
-
-        countElement.textContent =
-            cartCount;
-    }
-
-
-    const totalElement =
-        document.getElementById("cartTotal");
-
-
-    if (totalElement) {
-
-        totalElement.textContent =
-            "₹" +
-            cartTotal;
-    }
-
-
-    displayCart();
-}
-
-
-// ============================================================
-// DISPLAY CART
-// ============================================================
-
-function displayCart() {
-
-    const cartContainer =
-        document.getElementById("cartItems");
-
-
-    if (!cartContainer) {
-        return;
-    }
-
-
-    if (!cart.length) {
-
-        cartContainer.innerHTML = `
-            <div class="empty-cart">
-
-                <div class="empty-cart-icon">
-                    🛒
-                </div>
-
-                <p>
-                    Your cart is empty
-                </p>
-
-                <small>
-                    Add delicious food from the menu
-                </small>
-
-            </div>
-        `;
-
-        return;
-    }
-
-
-    cartContainer.innerHTML = "";
-
-
-    cart.forEach(function (item) {
-
-        const cartItem =
-            document.createElement("div");
-
-        cartItem.className =
-            "cart-item";
-
-
-        cartItem.innerHTML = `
-
-            <div class="cart-item-info">
-
-                <h4>
-                    ${escapeHTML(item.name)}
-                </h4>
-
-                <span>
-                    ${item.type}
-                    • ₹${item.price}
-                </span>
-
-            </div>
-
-
-            <div class="quantity-control">
-
-                <button
-                    type="button"
-                    onclick="removeFromCart(
-                        ${item.item_id},
-                        '${item.type}'
-                    )"
-                >
-                    −
-                </button>
-
-                <span>
-                    ${item.quantity}
-                </span>
-
-                <button
-                    type="button"
-                    onclick="addCartItemAgain(
-                        ${item.item_id},
-                        '${item.type}'
-                    )"
-                >
-                    +
-                </button>
-
-            </div>
-
-        `;
-
-
-        cartContainer.appendChild(
-            cartItem
-        );
-    });
-}
-
-
-// ============================================================
-// ADD SAME CART ITEM AGAIN
-// ============================================================
-
-function addCartItemAgain(itemId, type) {
-
-    const existingItem =
-        cart.find(function (cartItem) {
-
-            return (
-                cartItem.item_id === itemId &&
-                cartItem.type === type
-            );
-        });
-
-
-    if (!existingItem) {
-        return;
-    }
-
-
-    existingItem.quantity += 1;
-
-
-    updateCart();
 }
 
 
@@ -1133,7 +855,9 @@ function addCartItemAgain(itemId, type) {
 function setupSearch() {
 
     const searchInput =
-        document.getElementById("searchInput");
+        document.getElementById(
+            "searchInput"
+        );
 
 
     if (!searchInput) {
@@ -1153,9 +877,12 @@ function setupSearch() {
 
             if (!searchText) {
 
-                displayMenu(menuItems);
+                displayMenu(
+                    menuItems
+                );
 
                 return;
+
             }
 
 
@@ -1163,182 +890,38 @@ function setupSearch() {
                 menuItems.filter(
                     function (item) {
 
+                        const name =
+                            String(
+                                item.name || ""
+                            ).toLowerCase();
+
+
+                        const category =
+                            String(
+                                item.category || ""
+                            ).toLowerCase();
+
+
                         return (
-                            item.name
-                                .toLowerCase()
-                                .includes(searchText)
-
-                            ||
-
-                            item.category
-                                .toLowerCase()
-                                .includes(searchText)
+                            name.includes(
+                                searchText
+                            ) ||
+                            category.includes(
+                                searchText
+                            )
                         );
+
                     }
                 );
 
 
-            displayMenu(results);
-        }
-    );
-}
-
-
-// ============================================================
-// CART SETUP
-// ============================================================
-
-function setupCart() {
-
-    const cartButton =
-        document.getElementById("cartButton");
-
-    const cartPanel =
-        document.getElementById("cartPanel");
-
-    const closeCart =
-        document.getElementById("closeCart");
-
-
-    if (cartButton && cartPanel) {
-
-        cartButton.addEventListener(
-            "click",
-            function () {
-
-                cartPanel.classList.add(
-                    "open"
-                );
-
-                displayCart();
-            }
-        );
-    }
-
-
-    if (closeCart && cartPanel) {
-
-        closeCart.addEventListener(
-            "click",
-            function () {
-
-                cartPanel.classList.remove(
-                    "open"
-                );
-            }
-        );
-    }
-}
-
-
-// ============================================================
-// PLACE ORDER
-// ============================================================
-
-async function placeOrder() {
-
-    if (!cart.length) {
-
-        showToast(
-            "Cart is empty 🛒"
-        );
-
-        return;
-    }
-
-
-    const orderData = {
-
-        items: cart.map(
-            function (item) {
-
-                return {
-
-                    item_id: item.item_id,
-
-                    quantity: item.quantity
-                };
-            }
-        )
-    };
-
-
-    console.log(
-        "📦 Sending order:",
-        orderData
-    );
-
-
-    try {
-
-        const response =
-            await fetch(
-                API_BASE_URL +
-                "/api/orders/",
-                {
-
-                    method: "POST",
-
-                    headers: {
-
-                        "Content-Type":
-                            "application/json",
-
-                        "Accept":
-                            "application/json"
-                    },
-
-                    body:
-                        JSON.stringify(
-                            orderData
-                        )
-                }
+            displayMenu(
+                results
             );
 
-
-        const data =
-            await response.json();
-
-
-        console.log(
-            "📦 Order response:",
-            data
-        );
-
-
-        if (!response.ok) {
-
-            throw new Error(
-                data.detail ||
-                "Order failed"
-            );
         }
+    );
 
-
-        showToast(
-            "Order placed successfully! Order #" +
-            data.order_id
-        );
-
-
-        cart = [];
-
-
-        updateCart();
-
-
-    } catch (error) {
-
-        console.error(
-            "❌ Order error:",
-            error
-        );
-
-
-        showToast(
-            "Order place nahi hua. Please try again."
-        );
-    }
 }
 
 
@@ -1349,23 +932,31 @@ async function placeOrder() {
 function showToast(message) {
 
     let toast =
-        document.getElementById("toast");
+        document.getElementById(
+            "toast"
+        );
 
 
     if (!toast) {
 
         toast =
-            document.createElement("div");
+            document.createElement(
+                "div"
+            );
+
 
         toast.id =
             "toast";
 
+
         toast.className =
             "toast";
+
 
         document.body.appendChild(
             toast
         );
+
     }
 
 
@@ -1373,7 +964,9 @@ function showToast(message) {
         message;
 
 
-    toast.classList.add("show");
+    toast.classList.add(
+        "show"
+    );
 
 
     setTimeout(
@@ -1386,6 +979,7 @@ function showToast(message) {
         },
         2500
     );
+
 }
 
 
@@ -1396,21 +990,6 @@ function showToast(message) {
 window.loadMenu =
     loadMenu;
 
-window.addToCart =
-    addToCart;
-
-window.addSelectedItemToCart =
-    addSelectedItemToCart;
-
-window.removeFromCart =
-    removeFromCart;
-
-window.addCartItemAgain =
-    addCartItemAgain;
-
-window.placeOrder =
-    placeOrder;
-
 window.displayMenu =
     displayMenu;
 
@@ -1420,9 +999,13 @@ window.displayMenu =
 // ============================================================
 
 console.log(
-    "🚀 RB SmartOrder Frontend Ready"
+    "🚀 RB Smart Menu Frontend Ready"
 );
 
 console.log(
     "🏪 Real Bombay Fastfood"
+);
+
+console.log(
+    "📖 Digital Menu Only"
 );
